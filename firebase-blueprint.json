@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile in the application containing roles and contact details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["driver", "passenger", "admin"] },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "carModel": { "type": "string" },
+        "carPlate": { "type": "string" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "LostItem": {
+      "title": "LostItem",
+      "description": "Lost item submitted by passenger",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "passengerContact": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "dateLost": { "type": "string" },
+        "timeLost": { "type": "string" },
+        "locationLost": { "type": "string" },
+        "carPlateKnown": { "type": "string" },
+        "status": { "type": "string", "enum": ["lost", "resolved", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "passengerId", "title", "description", "category", "status"]
+    },
+    "FoundItem": {
+      "title": "FoundItem",
+      "description": "Found item submitted by driver",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverContact": { "type": "string" },
+        "carPlate": { "type": "string" },
+        "carModel": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "dateFound": { "type": "string" },
+        "timeFound": { "type": "string" },
+        "locationFound": { "type": "string" },
+        "status": { "type": "string", "enum": ["found", "resolved", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "driverId", "title", "description", "category", "status"]
+    },
+    "MatchSuggestion": {
+      "title": "MatchSuggestion",
+      "description": "Potential match between a lost item and a found item computed by Gemini AI",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "lostItemId": { "type": "string" },
+        "foundItemId": { "type": "string" },
+        "lostItemTitle": { "type": "string" },
+        "foundItemTitle": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "similarityScore": { "type": "number" },
+        "matchingReason": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "lostItemId", "foundItemId", "similarityScore", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/lostItems/{lostId}": {
+      "schema": "LostItem",
+      "description": "Passenger reported lost items"
+    },
+    "/foundItems/{foundId}": {
+      "schema": "FoundItem",
+      "description": "Driver reported found items"
+    },
+    "/matches/{matchId}": {
+      "schema": "MatchSuggestion",
+      "description": "Generated potential matches between items"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Rideshare Lost & Found Management System",
+  "description": "A complete Lost & Found management system for rideshare drivers to report found items and passengers to report lost items, featuring smart AI matching and real-time notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
